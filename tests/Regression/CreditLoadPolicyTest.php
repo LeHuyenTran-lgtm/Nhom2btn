@@ -13,6 +13,11 @@ class CreditLoadPolicyTest extends TestCase
         return [
             'ordinary accepted registration' => [12, 3, true, null, 15],
             'ordinary rejected registration' => [28, 5, false, 'REG_CREDIT_LIMIT', 33],
+
+            // Thêm 3 dòng này:
+            'TC-01 boundary max 30 credits allowed' => [27, 3, true, null, 30],
+            'TC-02 over max 30 credits rejected' => [28, 3, false, 'REG_CREDIT_LIMIT', 31],
+            'TC-03 invalid requested credits zero' => [12, 0, false, 'REG_CREDIT_INPUT', 12],
         ];
     }
 
