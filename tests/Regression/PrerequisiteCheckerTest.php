@@ -13,6 +13,10 @@ class PrerequisiteCheckerTest extends TestCase
         return [
             'all passed' => [[101, 205], [101, 205, 310], true, []],
             'one missing' => [[101, 205], [101], false, [205]],
+
+            // Thêm 2 dòng này:
+            'TC-10 empty required list' => [[], [101], true, []],
+            'TC-11 missing course and deduplicate' => [[101, 102, 101], [101, 101], false, [102]],
         ];
     }
 
